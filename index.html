@@ -2,19 +2,38 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <title>Страница с данными</title>
+  <title>Передача данных на GitHub</title>
 </head>
 <body>
-  <h2>Данные из URL</h2>
-  <p id="output">Загрузка...</p>
-
+  <h2>Переход с передачей данных</h2>
   <script>
-    // Получаем значение из GET-параметра value
-    const urlParams = new URLSearchParams(window.location.search);
-    const value = urlParams.get('value') || "Нет данных";
+    // Переменная, которую хотим передать
+    const test = "Пример123"; // или {{test}} в Telegram Mini App
 
-    // Выводим на страницу
-    document.getElementById("output").textContent = value;
+    // URL GitHub Pages, где находится кнопка
+    const githubPageUrl = "https://huawei14001a-svg.github.io/auto-page-happ/index.html";
+
+    // Формируем ссылку с GET-параметром
+    const linkWithData = ${githubPageUrl}?value=${encodeURIComponent(test)};
+
+    // Автоматический редирект на GitHub Pages (или можно использовать ссылку на кнопку)
+    // window.location.href = linkWithData;
+
+    // Или создаём кнопку на текущей странице, которая ведёт на GitHub Pages с данными
+    const btn = document.createElement("button");
+    btn.textContent = "Перейти на GitHub с данными";
+    btn.style.padding = "10px 20px";
+    btn.style.backgroundColor = "#28a745";
+    btn.style.color = "#fff";
+    btn.style.border = "none";
+    btn.style.borderRadius = "5px";
+    btn.style.cursor = "pointer";
+
+    btn.addEventListener("click", () => {
+      window.location.href = linkWithData;
+    });
+
+    document.body.appendChild(btn);
   </script>
 </body>
 </html>
