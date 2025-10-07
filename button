@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Кнопка с передачей {{test}}</title>
+  <style>
+    #myButton {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #myButton:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <h2>Нажмите кнопку, чтобы передать данные</h2>
+  <button id="myButton">Перейти</button>
+
+  <script>
+    // Ваша переменная из Telegram Mini App
+    const test = "{{test}}"; // Telegram Mini App должен подставить сюда реальное значение
+
+    // Целевая страница, куда передаем данные
+    const targetUrl = "https://huawei14001a-svg.github.io/auto-page-happ/index.html";
+
+    // Обработчик кнопки
+    document.getElementById("myButton").addEventListener("click", () => {
+      if (!test || test.trim() === "") {
+        alert("Переменная пуста!");
+        return;
+      }
+
+      // Формируем URL с GET-параметром и редиректим
+      const url = ${targetUrl}?value=${encodeURIComponent(test)};
+      window.location.href = url;
+    });
+  </script>
+</body>
+</html>
