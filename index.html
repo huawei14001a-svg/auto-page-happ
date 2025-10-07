@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Страница с данными</title>
+</head>
+<body>
+  <h2>Данные из URL</h2>
+  <p id="output">Загрузка...</p>
+
+  <script>
+    // Получаем значение из GET-параметра value
+    const urlParams = new URLSearchParams(window.location.search);
+    const value = urlParams.get('value') || "Нет данных";
+
+    // Выводим на страницу
+    document.getElementById("output").textContent = value;
+  </script>
+</body>
+</html>
